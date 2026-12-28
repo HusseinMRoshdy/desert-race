@@ -1,0 +1,6 @@
+{
+  "appId": "com.desertrace.game",
+  "appName": "Desert Race",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
