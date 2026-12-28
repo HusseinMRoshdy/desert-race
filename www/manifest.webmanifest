@@ -1,0 +1,17 @@
+{
+  "name": "Desert Race - سباق الرمال",
+  "short_name": "Desert Race",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#24120c",
+  "theme_color": "#24120c",
+  "icons": [
+    {
+      "src": "ic_launcher.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
