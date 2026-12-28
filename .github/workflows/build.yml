@@ -49,6 +49,9 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y imagemagick
+
+          test -f www/ic_launcher.png
+
           for size in 48 72 96 144 192; do
             case $size in
               48) density=mdpi ;;
@@ -57,9 +60,15 @@ jobs:
               144) density=xxhdpi ;;
               192) density=xxxhdpi ;;
             esac
+
             mkdir -p android/app/src/main/res/mipmap-$density
-            convert www/icon/ic_launcher.png -resize ${size}x${size} android/app/src/main/res/mipmap-$density/ic_launcher.png
-            cp android/app/src/main/res/mipmap-$density/ic_launcher.png android/app/src/main/res/mipmap-$density/ic_launcher_round.png
+
+            convert www/ic_launcher.png \
+              -resize ${size}x${size} \
+              android/app/src/main/res/mipmap-$density/ic_launcher.png
+
+            cp android/app/src/main/res/mipmap-$density/ic_launcher.png \
+              android/app/src/main/res/mipmap-$density/ic_launcher_round.png
           done
 
       - name: Build APK
