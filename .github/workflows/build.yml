@@ -28,6 +28,17 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+            - name: Download Three.js libraries
+        run: |
+          mkdir -p www/vendor
+          curl -L https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js -o www/vendor/three.min.js
+          curl -L https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js -o www/vendor/CopyShader.js
+          curl -L https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js -o www/vendor/LuminosityHighPassShader.js
+          curl -L https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js -o www/vendor/EffectComposer.js
+          curl -L https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js -o www/vendor/RenderPass.js
+          curl -L https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js -o www/vendor/ShaderPass.js
+          curl -L https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js -o www/vendor/UnrealBloomPass.js
+          
       - name: Initialize Capacitor Android
         run: |
           npx cap add android
