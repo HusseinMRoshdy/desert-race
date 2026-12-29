@@ -39,6 +39,11 @@ jobs:
           curl -fL https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js -o www/vendor/ShaderPass.js
           curl -fL https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js -o www/vendor/UnrealBloomPass.js
 
+      - name: Add back button and orientation plugins
+        run: |
+          MAJOR=$(node -p "require('@capacitor/core/package.json').version.split('.')[0]")
+          npm install @capacitor/app@$MAJOR @capacitor/screen-orientation@$MAJOR
+
       - name: Initialize Capacitor Android
         run: |
           npx cap add android
@@ -64,6 +69,12 @@ jobs:
             cp android/app/src/main/res/mipmap-$density/ic_launcher.png \
               android/app/src/main/res/mipmap-$density/ic_launcher_round.png
           done
+
+      # Android 8+ uses the adaptive icon XML instead of the PNGs, so remove the default one
+      - name: Remove default adaptive icon
+        run: |
+          rm -rf android/app/src/main/res/mipmap-anydpi-v26
+          rm -f android/app/src/main/res/mipmap-*/ic_launcher_foreground.png
 
       - name: Build APK
         run: |
