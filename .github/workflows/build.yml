@@ -42,7 +42,7 @@ jobs:
       - name: Add back button and orientation plugins
         run: |
           MAJOR=$(node -p "require('@capacitor/core/package.json').version.split('.')[0]")
-          npm install @capacitor/app@$MAJOR @capacitor/screen-orientation@$MAJOR @capacitor/status-bar@$MAJOR
+          npm install @capacitor/app@$MAJOR @capacitor/screen-orientation@$MAJOR @capacitor/status-bar@$MAJOR @capacitor/local-notifications@$MAJOR
 
       - name: Initialize Capacitor Android
         run: |
@@ -78,6 +78,9 @@ jobs:
 
       - name: Full screen (hide the status bar)
         run: sed -i 's#</style>#<item name="android:windowFullscreen">true</item></style>#g' android/app/src/main/res/values/styles.xml
+
+      - name: App name
+        run: sed -i 's#<string name="\(app_name\|title_activity_main\)">[^<]*</string>#<string name="\1">ROADVERSE</string>#' android/app/src/main/res/values/strings.xml
 
       - name: Build APK
         run: |
